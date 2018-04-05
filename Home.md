@@ -25,4 +25,5 @@ Postgres ODBC driver (if reporting tool and CAST Postgres are able to communicat
 2. Install Python using the executable included in the folder. Make sure to go to "Advanced Options" and check the following: 1. "Install for all users" 2. "Add Python to environment variables"
 
 ![](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.uc.analytics.datapond/master/Python.PNG)
+
 3. Edit DATAPOND_INSTALL_v1.0.0-<version>\setup_datapond.bat accordingly
