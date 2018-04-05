@@ -19,7 +19,8 @@ AAR version=6.4.1
 Python version="3.6.4"
 Postgres ODBC driver (if reporting tool and CAST Postgres are able to communicate with each other but are not residing in the same location)
 
-# Installation Instructions
+# Installation Instructions 
+MAKE SURE TO FOLLOW AAR INSTALLATION INSTRUCTION BEFORE INSTALLING DATAPOND
 1. Pick the correct DATAPOND installation folder according to your system type (32bit vs 64bit)
 
 2. Install Python using the executable included in the folder. Make sure to go to "Advanced Options" and check the following: 1. "Install for all users" 2. "Add Python to environment variables"
@@ -33,3 +34,6 @@ Postgres ODBC driver (if reporting tool and CAST Postgres are able to communicat
 4. Run setup_datapond.bat
 
 5. Verify that the "Datapond" folder is present in your AAR location
+
+# Create Datapond in Postgres
+1. Run AAR\Datapond\datapond.bat
