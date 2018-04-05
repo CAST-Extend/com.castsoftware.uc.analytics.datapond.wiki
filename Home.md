@@ -26,4 +26,4 @@ Postgres ODBC driver (if reporting tool and CAST Postgres are able to communicat
 
 ![](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.uc.analytics.datapond/master/Python.PNG)
 
-3. Edit DATAPOND_INSTALL_v1.0.0-<version>\setup_datapond.bat accordingly
+3. Edit DATAPOND_INSTALL_v1.0.0-{version}\setup_datapond.bat accordingly
