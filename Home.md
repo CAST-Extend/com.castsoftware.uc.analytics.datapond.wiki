@@ -1,10 +1,29 @@
 Welcome to the com.castsoftware.uc.analytics.datapond wiki!
 
 # Description
-Datapond runs on AAR. It extracts and consolidates data into 5 simple tables into Postgres
+Datapond extracts 90% of customers request from CAST into Postgres. It creates 5 tables in CAST_XAPP_TOOLS and expose to any reporting tool. Simple key structure, minimal duplication, and faster and safer access to portfolio data.
 
 # Release History 
 | Version  | Publisher | Description |
 | ----- | -------------------- | --------- |
 | 1.0.0 | Yun Liu | Initial Version |
 |  |  |  | 
+
+# Compatibility
+## CAST AIP Compatibility
+The following gives the list of CAST AIP configurations where the Extension has been implemented: 
+CAST AIP Release: 8.1.0 or better
+
+## Other Technology Compatibility
+AAR version=6.4.1
+Python version="3.6.4"
+Postgres ODBC driver (if reporting tool and CAST Postgres are able to communicate with each other but are not residing in the same location)
+
+# Installation Instructions
+## Pick the correct DATAPOND installation folder according to your system type (32bit vs 64bit)
+## Install Python using the executable included in the folder
+### Make sure to go to Advanced Options and check the following:
+1. "Install for all users"
+2. "Add Python to environment variables"
+
+## Edit DATAPOND_INSTALL_v1.0.0-<version>\setup_datapond.bat accordingly
