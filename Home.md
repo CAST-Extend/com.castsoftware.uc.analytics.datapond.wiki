@@ -38,3 +38,4 @@ MAKE SURE TO FOLLOW AAR INSTALLATION INSTRUCTION BEFORE INSTALLING DATAPOND
 # Create Datapond in Postgres
 1. Run AAR\Datapond\DataPond-Install.bat to create schema and tables in database
 2. Run AAR\Datapond\DataPond-Load.bat. If the portfolio has demographic, such as organization defined, enter "Y".
+3. Validate by going into cast_xapp_tools and check if data is available in the DataPond tables.
