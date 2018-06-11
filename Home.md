@@ -7,7 +7,7 @@ Datapond extracts 90% of customers request from CAST into Postgres. It creates 5
 | Version  | Publisher | Description |
 | ----- | -------------------- | --------- |
 | 1.0.0 | Yun Liu | Initial Version |
-|  |  |  | 
+| 1.1.0 | Yun Liu | Second official version | 
 
 # Compatibility
 ## CAST AIP Compatibility
@@ -15,7 +15,7 @@ The following gives the list of CAST AIP configurations where the Extension has 
 CAST AIP Release: 8.1.0 or better
 
 ## Other Technology Compatibility
-AAR version=6.4.1
+AAR version=6.5.0
 Python version="3.6.4"
 Postgres ODBC driver (if reporting tool and CAST Postgres are able to communicate with each other but are not residing in the same location)
 
@@ -36,4 +36,5 @@ MAKE SURE TO FOLLOW AAR INSTALLATION INSTRUCTION BEFORE INSTALLING DATAPOND
 5. Verify that the "Datapond" folder is present in your AAR location
 
 # Create Datapond in Postgres
-1. Run AAR\Datapond\datapond.bat
+1. Run AAR\Datapond\DataPond-Install.bat to create schema and tables in database
+2. Run AAR\Datapond\DataPond-Load.bat. If the portfolio has demographic, such as organization defined, enter "Y".
