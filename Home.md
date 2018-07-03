@@ -8,6 +8,7 @@ Datapond extracts 90% of customers request from CAST into Postgres. It creates 5
 | ----- | -------------------- | --------- |
 | 1.0.0 | Yun Liu | Initial Version |
 | 1.1.0 | Yun Liu | Second official version | 
+| 2.0.1 | Yun Liu | Bug fix | 
 
 # Compatibility
 ## CAST AIP Compatibility
@@ -27,7 +28,7 @@ MAKE SURE TO FOLLOW AAR INSTALLATION INSTRUCTION BEFORE INSTALLING DATAPOND
 
 ![](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.uc.analytics.datapond/master/Python.PNG)
 
-3. Edit DATAPOND_INSTALL_v1.0.0-{version}\setup_datapond.bat accordingly
+3. Edit DATAPOND_INSTALL-{version}\setup_datapond.bat accordingly
 
 ![](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.uc.analytics.datapond/master/datapond_setup.PNG)
 
