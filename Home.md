@@ -11,7 +11,7 @@ Datapond extracts 90% of customers request from CAST into Postgres. It creates 5
 | 2.0.1 | Yun Liu | Bug fix | 
 | 2.2.1 | Shruthi Ramesh | New utilities added | 
 | 3.0| Shruthi Ramesh | Dependency on AAR/Drill Removed | 
-
+| 6.1| Shruthi Ramesh | Clean up of redundant views and data, Added Highlight and Appmarq reporting | 
 
 # Compatibility
 ## CAST AIP Compatibility
