@@ -21,7 +21,7 @@ CAST AIP Release: 8.1.0 or better
 
 ## Other Technology Compatibility
 AAR version=6.5.0
-Python version="3.6.4"
+Python version="3.6.4" and above
 Postgres ODBC driver (if reporting tool and CAST Postgres are able to communicate with each other but are not residing in the same location)
 
 # Installation Instructions 
@@ -33,14 +33,14 @@ We have added a new process to pull the python libraries and make sure they are 
 
  
 
-Step 0: 
+**Step 0: **
 0.config.bat – The first step is to update the config file contains the specific database, port and connection information. This must match your system. If it already exists, it is probably fine. The format has not changed significantly 
  
 
 For Non-postgres users, these commands can be applied using your database utility. Almost all DB come with one for processing batch SQL commands
 
 
-Step 1: 
+**Step 1: **
 1.DataPond-setup.bat which is a batch file (rename without the .txt extension) that reads and processes that file. This should only be run once and is a clean install. The version 3.0a db is in the samples provided.  If you decide to change the schema name ( e.g. create a test db) simply edit the first few lines of the . sql file and it will create it in a new table space. The default is cast_xapp_tools but it can be anything.  This should be located in the \input folder created when you unzip
 
 The below SQL file contains the DDL definitions, separated by a semi-colon.   
@@ -50,16 +50,16 @@ There are tables created that may not be used immediately. They exist for specif
 
 There are no parameters required although you may want to change the default schema if you have more than one pond. 
 
-Step 2, 3, 4: 
+**Step 2, 3, 4: **
 Updates: DataPond gets refreshed by running 3 commands in order.  The first extracts the data from the CAST Databases, the second creates .sql files that will load the data, the 3rd loads the database, and the final job cleans up and installs codeword redaction. 
 
-2.DataPond-Load.bat- This batch runs the restapi and pulls the data using CURL. That’s not radically different from previous pond versions, it is simply slimmed down to ONLY the ones that are DataPond specific.  These produce a combination of .csv and .json files.  It also runs one SQL which pulls the quality model and produces a psv file.  These files are all placed in a directory
+**2.DataPond-Load.bat**- This batch runs the restapi and pulls the data using CURL. That’s not radically different from previous pond versions, it is simply slimmed down to ONLY the ones that are DataPond specific.  These produce a combination of .csv and .json files.  It also runs one SQL which pulls the quality model and produces a psv file.  These files are all placed in a directory
 
 
 Attached is a screen shot for this batch file. This requires no parameters besides what is located config.bat
 
 
-3.DataPond-DataExtract.bat reads the files produced by the previous step, and formats them into sql files. These are standard SQL files with commits every 10,000 rows. They may be large. It also accesses the database to perform loops for violations and exclusions where there is no “global” restapi, only by application. 
+**3.DataPond-DataExtract.bat** reads the files produced by the previous step, and formats them into sql files. These are standard SQL files with commits every 10,000 rows. They may be large. It also accesses the database to perform loops for violations and exclusions where there is no “global” restapi, only by application. 
 
  
 
@@ -71,7 +71,7 @@ When complete, you should see a set of files in the inputs directory
 
 Note: Older versions of the datapond had slightly different column names. Simply add the -dpv 1 flag to the execution of the python and the database updates will get created in the old format. However,  we still recommend using the updated version provided. This is still being validated
 
-4.DataPond-sql_load.bat loads the database information into the database. 
+**4.DataPond-sql_load.bat** loads the database information into the database. 
 
  
 Warnings on transaction are normal – We commit without being part of a transaction which causes some database engines to throw a warning. 
@@ -103,7 +103,7 @@ a.	One new subcomponent ( besides the defect density) is a flag for current snap
 
 Optional Components
 
-Step 7:
+**Step 7:**
 DataPond-Archive is an automated program which is used for archiving data first and then deleting the snapshots from the DB followed by AAD consolidation
 1.	Run Archive.bat 
 •	This calls the DataPond-Archive.py which requires the archive period as an input
