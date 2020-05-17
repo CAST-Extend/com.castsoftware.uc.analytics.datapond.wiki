@@ -22,13 +22,14 @@ CAST AIP Release: 8.1.0 or better
 ## Other Technology Compatibility
 AAR version=6.5.0
 Python version="3.6.4" and above
+
 Postgres ODBC driver (if reporting tool and CAST Postgres are able to communicate with each other but are not residing in the same location)
 
 # Installation Instructions 
 
-Going forward, the install instructions will be part of the datamart rollout. 
 
-We have added a new process to pull the python libraries and make sure they are in place. That should be run first. That is called:DP_LibraryInstall.bat
+
+We have added a new process to pull the python libraries and make sure they are in place. That should be run first. That is called:DP_LibraryInstall.bat. Psycopg2 and Requests libraries needs to installed using this batch or run command 'pip install requests'.
 
 
  
