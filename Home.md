@@ -25,22 +25,95 @@ Python version="3.6.4"
 Postgres ODBC driver (if reporting tool and CAST Postgres are able to communicate with each other but are not residing in the same location)
 
 # Installation Instructions 
-MAKE SURE TO FOLLOW AAR INSTALLATION INSTRUCTION BEFORE INSTALLING DATAPOND
-1. Pick the correct DATAPOND installation folder according to your system type (32bit vs 64bit)
 
-2. Install Python using the executable included in the folder. Make sure to go to "Advanced Options" and check the following: 1. "Install for all users" 2. "Add Python to environment variables"
+Going forward, the install instructions will be part of the datamart rollout. 
 
-![](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.uc.analytics.datapond/master/Python.PNG)
+We have added a new process to pull the python libraries and make sure they are in place. That should be run first. That is called:DP_LibraryInstall.bat
 
-3. Edit DATAPOND_INSTALL-{version}\setup_datapond.bat accordingly
 
-![](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.uc.analytics.datapond/master/datapond_setup.PNG)
+ 
 
-4. Run setup_datapond.bat
+Step 0: 
+0.config.bat – The first step is to update the config file contains the specific database, port and connection information. This must match your system. If it already exists, it is probably fine. The format has not changed significantly 
+ 
 
-5. Verify that the "Datapond" folder is present in your AAR location
+For Non-postgres users, these commands can be applied using your database utility. Almost all DB come with one for processing batch SQL commands
 
-# Create Datapond in Postgres
-1. Run AAR\Datapond\DataPond-Install.bat to create schema and tables in database
-2. Run AAR\Datapond\DataPond-Load.bat. If the portfolio has demographic, such as organization defined, enter "Y".
-3. Validate by going into cast_xapp_tools and check if data is available in the DataPond tables.
+
+Step 1: 
+1.DataPond-setup.bat which is a batch file (rename without the .txt extension) that reads and processes that file. This should only be run once and is a clean install. The version 3.0a db is in the samples provided.  If you decide to change the schema name ( e.g. create a test db) simply edit the first few lines of the . sql file and it will create it in a new table space. The default is cast_xapp_tools but it can be anything.  This should be located in the \input folder created when you unzip
+
+The below SQL file contains the DDL definitions, separated by a semi-colon.   
+ 
+
+There are tables created that may not be used immediately. They exist for specific client needs. 
+
+There are no parameters required although you may want to change the default schema if you have more than one pond. 
+
+Step 2, 3, 4: 
+Updates: DataPond gets refreshed by running 3 commands in order.  The first extracts the data from the CAST Databases, the second creates .sql files that will load the data, the 3rd loads the database, and the final job cleans up and installs codeword redaction. 
+
+2.DataPond-Load.bat- This batch runs the restapi and pulls the data using CURL. That’s not radically different from previous pond versions, it is simply slimmed down to ONLY the ones that are DataPond specific.  These produce a combination of .csv and .json files.  It also runs one SQL which pulls the quality model and produces a psv file.  These files are all placed in a directory
+
+
+Attached is a screen shot for this batch file. This requires no parameters besides what is located config.bat
+
+
+3.DataPond-DataExtract.bat reads the files produced by the previous step, and formats them into sql files. These are standard SQL files with commits every 10,000 rows. They may be large. It also accesses the database to perform loops for violations and exclusions where there is no “global” restapi, only by application. 
+
+ 
+
+The files produced are ANSI Standard SQL. They are not specific to any database. Each command ends with a semi-colon ( ; ) as a delimiter. The files should be processed in a specific order.  
+When complete, you should see a set of files in the inputs directory
+
+ 
+ 
+
+Note: Older versions of the datapond had slightly different column names. Simply add the -dpv 1 flag to the execution of the python and the database updates will get created in the old format. However,  we still recommend using the updated version provided. This is still being validated
+
+4.DataPond-sql_load.bat loads the database information into the database. 
+
+ 
+Warnings on transaction are normal – We commit without being part of a transaction which causes some database engines to throw a warning. 
+
+Non-postgres: This step should be replaced by whatever the equivalent utility is in your own database. 
+
+Steps 2,3,4 should be performed at each load or simply run the DataPond-Refresh.bat – do NOT RUN SETUP again. 
+ 
+If there is no sizing implemented, the AEP.SQL table will be blank. If it is implemented, these will be rolled in. 
+
+Once complete, the main tables will be loaded. 
+a)	DataPond_Basedata – contains most of the key metrics on scores, including health factors, LOC, AFP, critical violation and regular violation evolutions for all snapshots
+b)	DataPond_Violations – contains all of the failed rules, across all of the technologies and all of the applications for latest snapshot. The single largest table in the pond. 
+c)	DataPond_Exclusions – Contains list of exclusions as reported for all apps
+d)	DataPond_AP ( Action Plans) - as captured by the application. Usually used for growth comparison. 
+e)	DataPond_info ( internal use only) – list of application, central schema name,  internal application number and other useful utility information. 
+f)	Datapond_Organization – All AAD tags
+g)	Datapond_Patterns – Count of bookmarks for each violation for latest snapshot
+h)	Version (internal)
+
+There are also a set of views that make rapid reporting easier.. 
+
+1.	DataPond_basedata_flat – This view pulls all of the cast metrics and creates a simple, one row per app/snapshot view with most of the base metrics ( not sizing). This view exists for the clients who have not implemented sizing. 
+2.	DataPond_complete – combines all of the data into a flat table for reporting. Includes sizing (AEP) and the various metrics. 
+a.	One new subcomponent ( besides the defect density) is a flag for current snapshot so you can easily select ONLY the most recent scans. 
+3.	Metrics_master – Select only the violations within the CISQ rule set by joining to this table. 
+
+
+
+Optional Components
+
+Step 7:
+DataPond-Archive is an automated program which is used for archiving data first and then deleting the snapshots from the DB followed by AAD consolidation
+1.	Run Archive.bat 
+•	This calls the DataPond-Archive.py which requires the archive period as an input
+•	This python inserts the rows which needs to archived from datapond_basedata into datapond_archive
+2.	Run Snapshot_Clean.bat
+•	This calls the snapshotcleanup.py which identifies the snapshots to be deleted by comparing datapond_basedata and datapond_archive 
+•	This python creates DeleteSnap.bat 
+3.	Run DeleteSnap.bat
+•	This batch contains the snapshot delete commands and AAD consolidation commands
+•	This batch needs to be run manually for execution
+
+
+
