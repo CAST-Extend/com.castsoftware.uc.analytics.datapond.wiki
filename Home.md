@@ -34,15 +34,15 @@ We have added a new process to pull the python libraries and make sure they are 
 
  
 
-**Step 0: **
-0.config.bat – The first step is to update the config file contains the specific database, port and connection information. This must match your system. If it already exists, it is probably fine. The format has not changed significantly 
+Step 0:
+**0.config.bat** – The first step is to update the config file contains the specific database, port and connection information. This must match your system. If it already exists, it is probably fine. The format has not changed significantly 
  
 
 For Non-postgres users, these commands can be applied using your database utility. Almost all DB come with one for processing batch SQL commands
 
 
-**Step 1: **
-1.DataPond-setup.bat which is a batch file (rename without the .txt extension) that reads and processes that file. This should only be run once and is a clean install. The version 3.0a db is in the samples provided.  If you decide to change the schema name ( e.g. create a test db) simply edit the first few lines of the . sql file and it will create it in a new table space. The default is cast_xapp_tools but it can be anything.  This should be located in the \input folder created when you unzip
+Step 1:
+**1.DataPond-setup.bat** which is a batch file (rename without the .txt extension) that reads and processes that file. This should only be run once and is a clean install. The version 3.0a db is in the samples provided.  If you decide to change the schema name ( e.g. create a test db) simply edit the first few lines of the . sql file and it will create it in a new table space. The default is cast_xapp_tools but it can be anything.  This should be located in the \input folder created when you unzip
 
 The below SQL file contains the DDL definitions, separated by a semi-colon.   
  
@@ -51,7 +51,7 @@ There are tables created that may not be used immediately. They exist for specif
 
 There are no parameters required although you may want to change the default schema if you have more than one pond. 
 
-**Step 2, 3, 4: **
+Step 2, 3, 4:
 Updates: DataPond gets refreshed by running 3 commands in order.  The first extracts the data from the CAST Databases, the second creates .sql files that will load the data, the 3rd loads the database, and the final job cleans up and installs codeword redaction. 
 
 **2.DataPond-Load.bat**- This batch runs the restapi and pulls the data using CURL. That’s not radically different from previous pond versions, it is simply slimmed down to ONLY the ones that are DataPond specific.  These produce a combination of .csv and .json files.  It also runs one SQL which pulls the quality model and produces a psv file.  These files are all placed in a directory
