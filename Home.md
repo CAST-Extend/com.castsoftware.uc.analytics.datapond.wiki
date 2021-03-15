@@ -72,14 +72,15 @@ The files produced are ANSI Standard SQL. They are not specific to any database.
 When complete, you should see a set of files in the inputs directory
 
  
- 
 
-Note: Older versions of the datapond had slightly different column names. Simply add the -dpv 1 flag to the execution of the python and the database updates will get created in the old format. However,  we still recommend using the updated version provided. This is still being validated
 
 Incase of AIP: **4.DataPond-sql_load.bat**
 Incase of HL : **3.Datapond-Highlight_SQL_Load.bat**
 loads the database information into the database. 
 
+_Custom Additional program for Highlight_: Reads component list from view highlight_comp_inventory and pulls timeline for last 6 months
+4.DataPond_HL_Timeline_extract.bat - Captures component timeline history for last 6 months
+5.Datapond-HL_Timeline_SQL_Load.bat - Loads component timeline history for last 6 months
  
 Warnings on transaction are normal – We commit without being part of a transaction which causes some database engines to throw a warning. 
 
@@ -88,16 +89,27 @@ Non-postgres: This step should be replaced by whatever the equivalent utility is
 Steps 2,3,4 should be performed at each load or simply run the DataPond-Refresh.bat – do NOT RUN SETUP again. 
  
 If there is no sizing implemented, the AEP.SQL table will be blank. If it is implemented, these will be rolled in. 
-
 Once complete, the main tables will be loaded. 
-a)	DataPond_Basedata – contains most of the key metrics on scores, including health factors, LOC, AFP, critical violation and regular violation evolutions for all snapshots
-b)	DataPond_Violations – contains all of the failed rules, across all of the technologies and all of the applications for latest snapshot. The single largest table in the pond. 
-c)	DataPond_Exclusions – Contains list of exclusions as reported for all apps
-d)	DataPond_AP ( Action Plans) - as captured by the application. Usually used for growth comparison. 
-e)	DataPond_info ( internal use only) – list of application, central schema name,  internal application number and other useful utility information. 
-f)	Datapond_Organization – All AAD tags
-g)	Datapond_Patterns – Count of bookmarks for each violation for latest snapshot
-h)	Version (internal)
+
+**AIP tables:**
+1. DataPond_Basedata – contains most of the key metrics on scores, including health factors, LOC, AFP, critical violation and regular violation evolutions for all snapshots
+1. DataPond_Violations – contains all of the failed rules, across all of the technologies and all of the applications for latest snapshot. The single largest table in the pond. 
+1. DataPond_Exclusions – Contains list of exclusions as reported for all apps
+1. DataPond_AP ( Action Plans) - as captured by the application. Usually used for growth comparison. 
+1. DataPond_info ( internal use only) – list of application, central schema name,  internal application number and other useful utility information. 
+1. Datapond_Organization – All AAD tags
+1. Datapond_Patterns – Count of bookmarks for each violation for latest snapshot
+1. Version (internal)
+
+**Highlight tables:**
+1. Highlight_domains- holds list of all domains
+1. Highlight_application - holds list of all applicatins
+1. Highlight_domain2app - holds mapping of domains and its respective applications
+1. Highlight_comp_hist - holds history of all components 
+1. Highlight_comp_license_hist - holds license history of all components 
+1. Highlight_comp_CVE_hist - holds CVE history of all components 
+1. Highlight_application_scores_hist - holds history of application scores
+1. highlight_comp_timeline - holds component info along with CVE of last 6 months
 
 There are also a set of views that make rapid reporting easier.. 
 
@@ -108,19 +120,6 @@ a.	One new subcomponent ( besides the defect density) is a flag for current snap
 
 
 
-Optional Components
-
-**Step 7:**
-DataPond-Archive is an automated program which is used for archiving data first and then deleting the snapshots from the DB followed by AAD consolidation
-1.	Run Archive.bat 
-•	This calls the DataPond-Archive.py which requires the archive period as an input
-•	This python inserts the rows which needs to archived from datapond_basedata into datapond_archive
-2.	Run Snapshot_Clean.bat
-•	This calls the snapshotcleanup.py which identifies the snapshots to be deleted by comparing datapond_basedata and datapond_archive 
-•	This python creates DeleteSnap.bat 
-3.	Run DeleteSnap.bat
-•	This batch contains the snapshot delete commands and AAD consolidation commands
-•	This batch needs to be run manually for execution
 
 
 
