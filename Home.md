@@ -21,7 +21,6 @@ The following gives the list of CAST AIP configurations where the Extension has 
 CAST AIP Release: 8.1.0 or better
 
 ## Other Technology Compatibility
-AAR version=6.5.0
 Python version="3.6.4" and above
 
 Postgres ODBC driver (if reporting tool and CAST Postgres are able to communicate with each other but are not residing in the same location)
