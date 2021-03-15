@@ -13,6 +13,7 @@ Datapond extracts 90% of customers request from CAST into Postgres. It creates 5
 | 3.0| Shruthi Ramesh | Dependency on AAR/Drill Removed | 
 | 6.1.0| Shruthi Ramesh | Clean up of redundant views and data, Added Highlight and Appmarq reporting | 
 | 6.1.1| Shruthi Ramesh | Minor bug fixes | 
+|6.4.0|Shruthi Ramesh| Major Highlight capabilities included, no changes in AIP setup|
 
 # Compatibility
 ## CAST AIP Compatibility
@@ -42,7 +43,9 @@ For Non-postgres users, these commands can be applied using your database utilit
 
 
 Step 1:
-**1.DataPond-setup.bat** which is a batch file (rename without the .txt extension) that reads and processes that file. This should only be run once and is a clean install. The version 3.0a db is in the samples provided.  If you decide to change the schema name ( e.g. create a test db) simply edit the first few lines of the . sql file and it will create it in a new table space. The default is cast_xapp_tools but it can be anything.  This should be located in the \input folder created when you unzip
+Incase of AIP: **1.DataPond-setup.bat** 
+Incase of HL : **1.DataPond-Highlight_Setup.bat**
+which is a batch file (rename without the .txt extension) that reads and processes that file. This should only be run once and is a clean install. The version 3.0a db is in the samples provided.  If you decide to change the schema name ( e.g. create a test db) simply edit the first few lines of the . sql file and it will create it in a new table space. The default is cast_xapp_tools but it can be anything.  This should be located in the \input folder created when you unzip
 
 The below SQL file contains the DDL definitions, separated by a semi-colon.   
  
@@ -60,7 +63,9 @@ Updates: DataPond gets refreshed by running 3 commands in order.  The first extr
 Attached is a screen shot for this batch file. This requires no parameters besides what is located config.bat
 
 
-**3.DataPond-DataExtract.bat** reads the files produced by the previous step, and formats them into sql files. These are standard SQL files with commits every 10,000 rows. They may be large. It also accesses the database to perform loops for violations and exclusions where there is no “global” restapi, only by application. 
+**Incase of AIP: 3.DataPond-DataExtract.bat**
+**Incase of HL : 2.DataPond-HighlightExtract.bat**
+ reads the files produced by the previous step, and formats them into sql files. These are standard SQL files with commits every 10,000 rows. They may be large. It also accesses the database to perform loops for violations and exclusions where there is no “global” restapi, only by application. 
 
  
 
@@ -72,7 +77,9 @@ When complete, you should see a set of files in the inputs directory
 
 Note: Older versions of the datapond had slightly different column names. Simply add the -dpv 1 flag to the execution of the python and the database updates will get created in the old format. However,  we still recommend using the updated version provided. This is still being validated
 
-**4.DataPond-sql_load.bat** loads the database information into the database. 
+Incase of AIP: **4.DataPond-sql_load.bat**
+Incase of HL : **3.Datapond-Highlight_SQL_Load.bat**
+loads the database information into the database. 
 
  
 Warnings on transaction are normal – We commit without being part of a transaction which causes some database engines to throw a warning. 
