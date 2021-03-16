@@ -16,13 +16,15 @@ Datapond extracts 90% of customers request from CAST into Postgres. It creates 5
 |6.4.0|Shruthi Ramesh| Major Highlight capabilities included, no changes in AIP setup|
 
 
-### Whats new:
-Supports full history (starting when enabled, refreshed daily) of:
-1. Open-Source Safety (CVEs, Licensing, Scoring) 
-1. Cloud Readiness (Blockers, Boosters, Roadblocks, Scoring) 
+### Whats new in Highlight reporting:
+1. Supports full history (starting when enabled, refreshed daily) of:
+ * Open-Source Safety (CVEs, Licensing, Scoring) 
+ * Cloud Readiness (Blockers, Boosters, Roadblocks, Scoring) 
+1. In built functionality added for snapshot incrementor to enable storing history
+1. In built functionality added for calculating added/deleted CVEs and license risks
+1. In built views for capturing trending data at a portfolio, monthly and application level
+1. New (optional) program for capturing timeline details for a a particular component - this program will capture all release and CVE information for the component in the last 6 months.
 
-In built functionality added for snapshot incrementor to enable storing history
-In built functionality added for calculating added/deleted CVEs and license risks
 
 # Compatibility
 ## CAST AIP Compatibility
@@ -43,37 +45,44 @@ We have added a new process to pull the python libraries and make sure they are 
 
  
 
-Step 0:
+### Step 0:
+
 **0.config.bat** – The first step is to update the config file contains the specific database, port and connection information. This must match your system. If it already exists, it is probably fine. The format has not changed significantly 
  
 
 For Non-postgres users, these commands can be applied using your database utility. Almost all DB come with one for processing batch SQL commands
 
 
-Step 1:
-Incase of AIP: **1.DataPond-setup.bat** 
-Incase of HL : **1.DataPond-Highlight_Setup.bat**
-which is a batch file (rename without the .txt extension) that reads and processes that file. This should only be run once and is a clean install. The version 3.0a db is in the samples provided.  If you decide to change the schema name ( e.g. create a test db) simply edit the first few lines of the . sql file and it will create it in a new table space. The default is cast_xapp_tools but it can be anything.  This should be located in the \input folder created when you unzip
+### Step 1:
 
-The below SQL file contains the DDL definitions, separated by a semi-colon.   
- 
+Incase of AIP: **1.DataPond-setup.bat** 
+
+Incase of HL : **1.DataPond-Highlight_Setup.bat**
+
+* It is a batch file (rename without the .txt extension) that reads and processes that file. This should only be run once and is a clean install. \ If you decide to change the schema name ( e.g. create a test db) simply edit the first few lines of the . sql file and it will create it in a new table space. 
+* The default is cast_xapp_tools but it can be anything.  This should be located in the \DDL folder created when you unzip
+* The below SQL files contains the DDL definitions, separated by a semi-colon.   
+*  ![](D:\Highlight\backup\Results\HighlightResult.03_01_2021_16_03\DDL.JPG)
 
 There are tables created that may not be used immediately. They exist for specific client needs. 
 
 There are no parameters required although you may want to change the default schema if you have more than one pond. 
 
-Step 2, 3, 4:
+### Step 2, 3, 4:
+
 Updates: DataPond gets refreshed by running 3 commands in order.  The first extracts the data from the CAST Databases, the second creates .sql files that will load the data, the 3rd loads the database, and the final job cleans up and installs codeword redaction. 
 
 **2.DataPond-Load.bat**- This batch runs the restapi and pulls the data using CURL. That’s not radically different from previous pond versions, it is simply slimmed down to ONLY the ones that are DataPond specific.  These produce a combination of .csv and .json files.  It also runs one SQL which pulls the quality model and produces a psv file.  These files are all placed in a directory
 
 
-Attached is a screen shot for this batch file. This requires no parameters besides what is located config.bat
+This requires no parameters besides what is located config.bat
 
 
 **Incase of AIP: 3.DataPond-DataExtract.bat**
+
 **Incase of HL : 2.DataPond-HighlightExtract.bat**
- reads the files produced by the previous step, and formats them into sql files. These are standard SQL files with commits every 10,000 rows. They may be large. It also accesses the database to perform loops for violations and exclusions where there is no “global” restapi, only by application. 
+
+Reads the files produced by the previous step, and formats them into sql files. These are standard SQL files with commits every 10,000 rows. They may be large. It also accesses the database to perform loops for violations and exclusions where there is no “global” restapi, only by application. 
 
  
 
