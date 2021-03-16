@@ -13,17 +13,17 @@ Datapond extracts 90% of customers request from CAST into Postgres. It creates 5
 | 3.0| Shruthi Ramesh | Dependency on AAR/Drill Removed | 
 | 6.1.0| Shruthi Ramesh | Clean up of redundant views and data, Added Highlight and Appmarq reporting | 
 | 6.1.1| Shruthi Ramesh | Minor bug fixes | 
-|6.4.0|Shruthi Ramesh| Major Highlight capabilities included, no changes in AIP setup|
+| 6.4.0| Shruthi Ramesh | Major Highlight capabilities included, no changes in AIP setup|
 
 
 ### Whats new in Highlight reporting:
 1. Supports full history (starting when enabled, refreshed daily) of:
- * Open-Source Safety (CVEs, Licensing, Scoring) 
- * Cloud Readiness (Blockers, Boosters, Roadblocks, Scoring) 
+   * Open-Source Safety (CVEs, Licensing, Scoring) 
+   * Cloud Readiness (Blockers, Boosters, Roadblocks, Scoring) 
 1. In built functionality added for snapshot incrementor to enable storing history
 1. In built functionality added for calculating added/deleted CVEs and license risks
 1. In built views for capturing trending data at a portfolio, monthly and application level
-1. New (optional) program for capturing timeline details for a a particular component - this program will capture all release and CVE information for the component in the last 6 months.
+1. New (optional) program for capturing timeline details for a a particular component - this program will capture any releases and CVE information in the last 6 months for the components available in the portfolio 
 
 
 # Compatibility
@@ -60,15 +60,15 @@ Incase of AIP: **1.DataPond-setup.bat**
 Incase of HL : **1.DataPond-Highlight_Setup.bat**
 
 * It is a batch file that reads and processes that file. 
-* This should only be run once and is a clean install. \ 
+* This should only be run once and is a clean install.
 * If you decide to change the schema name ( e.g. create a test db) simply edit the first few lines of the . sql file and it will create it in a new table space. 
 * The default is cast_xapp_tools but it can be anything.  This should be located in the \DDL folder created when you unzip
 * The below SQL files contains the DDL definitions, separated by a semi-colon.   
-   * DataPond-base-tables.SQL - contains datapond table/view definitions for AIP
-   * DataPond-Highlight.SQL - contains datapond table/view definitions for Highlight
-   * DataPond-AIP_Highlight.sql - contains datapond view definitions for customers who have AIP and HL
-   * DataPond-custom.SQL - There are tables/views created that may not be used immediately. They exist for specific client needs. 
-   * DataPond-Appmarq.sql - contains datapond table/view definitions for Appmarq
+   * _DataPond-base-tables.SQL_ - contains datapond table/view definitions for AIP
+   * _DataPond-Highlight.SQL_- contains datapond table/view definitions for Highlight
+   * _DataPond-AIP_Highlight.sql_ - contains datapond view definitions for customers who have AIP and HL
+   * _DataPond-custom.SQL_ - There are tables/views created that may not be used immediately. They exist for specific client needs. 
+   * _DataPond-Appmarq.sql_ - contains datapond table/view definitions for Appmarq
 
 * There are no parameters required although you may want to change the default schema if you have more than one pond. 
 
@@ -83,9 +83,9 @@ Updates: DataPond gets refreshed by running 3 commands in order.  The first extr
 * This requires no parameters besides what is located config.bat
 
 
-**Incase of AIP: 3.DataPond-DataExtract.bat**
+Incase of AIP: **3.DataPond-DataExtract.bat**
 
-**Incase of HL : 2.DataPond-HighlightExtract.bat**
+Incase of HL : **2.DataPond-HighlightExtract.bat**
 
 * Reads the files produced by the previous step, and formats them into sql files. 
 * These are standard SQL files with commits every 10,000 rows. They may be large. 
@@ -107,50 +107,53 @@ Incase of HL : **3.Datapond-Highlight_SQL_Load.bat**
 * If there is no sizing implemented, the AEP.SQL table will be blank. If it is implemented, these will be rolled in. 
 * Once complete, the main tables will be loaded. 
 
-_Custom Additional program for Highlight_: Reads component list from view highlight_comp_inventory and pulls timeline for last 6 months
-4.DataPond_HL_Timeline_extract.bat - Captures component timeline history for last 6 months
-5.Datapond-HL_Timeline_SQL_Load.bat - Loads component timeline history for last 6 months
+**_Custom Additional program for Highlight_:** Reads component list from view highlight_comp_inventory and pulls timeline for last 6 months
+
+**4.DataPond_HL_Timeline_extract.bat** - this program will capture any releases and CVE information in the last 6 months for the components available in the portfolio 
+
+**5.Datapond-HL_Timeline_SQL_Load.bat** - this program will Load the component timeline information into the table
  
 
 **AIP tables:**
-1. DataPond_Basedata – contains most of the key metrics on scores, including health factors, LOC, AFP, critical violation and regular violation evolutions for all snapshots
-1. DataPond_Violations – contains all of the failed rules, across all of the technologies and all of the applications for latest snapshot. The single largest table in the pond. 
-1. DataPond_Exclusions – Contains list of exclusions as reported for all apps
-1. DataPond_AP ( Action Plans) - as captured by the application. Usually used for growth comparison. 
-1. DataPond_info ( internal use only) – list of application, central schema name,  internal application number and other useful utility information. 
-1. Datapond_Organization – All AAD tags
-1. Datapond_Patterns – Count of bookmarks for each violation for latest snapshot
-1. Version (internal)
+1. _DataPond_Basedata_ – contains most of the key metrics on scores, including health factors, LOC, AFP, critical violation and regular violation evolutions for all snapshots
+1. _DataPond_Violations_ – contains all of the failed rules, across all of the technologies and all of the applications for latest snapshot. The single largest table in the pond. 
+1. _DataPond_Exclusions_ – Contains list of exclusions as reported for all apps
+1. _DataPond_AP_ ( Action Plans) - as captured by the application. Usually used for growth comparison. 
+1. _DataPond_info_ ( internal use only) – list of application, central schema name,  internal application number and other useful utility information. 
+1. _Datapond_Organization_ – All AAD tags
+1. _Datapond_Patterns_ – Count of bookmarks for each violation for latest snapshot
+1. _Version_(internal)
 
 **Highlight tables:**
-1. Highlight_domains- holds list of all domains
-1. Highlight_application - holds list of all applicatins
-1. Highlight_domain2app - holds mapping of domains and its respective applications
-1. Highlight_comp_hist - Component history table to track components used in the application in snapshots 
-1. Highlight_comp_license_hist - The license history for each of the components in the component history table 
-1. Highlight_comp_CVE_hist - The CVE history for each of the components in the component history table
-1. Highlight_application_scores_hist - holds history of application scores
-1. highlight_CVE_counts_hist - The CVE history of added/removed counts
-1. highlight_lic_risk_count_hist - - The License history of added/removed counts
-1. highlight_comp_timeline - holds component info along with CVE of last 6 months
+1. _Highlight_domains_- holds list of all domains
+1. _Highlight_application_ - holds list of all applicatins
+1. _Highlight_domain2app_ - holds mapping of domains and its respective applications
+1. _Highlight_comp_hist_ - Component history table to track components used in the application in snapshots 
+1. _Highlight_comp_license_hist_ - The license history for each of the components in the component history table 
+1. _Highlight_comp_CVE_hist_ - The CVE history for each of the components in the component history table
+1. _Highlight_application_scores_hist_ - holds history of application scores
+1. _Highlight_CVE_counts_hist_ - The CVE history of added/removed counts
+1. _Highlight_lic_risk_count_hist_ - - The License history of added/removed counts
+1. _Highlight_comp_timeline_ - holds component info along with CVE of last 6 months
 
 **_There are also a set of views that make rapid reporting easier:_**
 
 **For AIP:**
-1. DataPond_basedata_flat – This view pulls all of the cast metrics and creates a simple, one row per app/snapshot view with most of the 
-1. base metrics ( not sizing). This view exists for the clients who have not implemented sizing. 
-1. DataPond_complete – combines all of the data into a flat table for reporting. Includes sizing (AEP) and the various metrics. 
+1. _DataPond_basedata_flat_ – This view pulls all of the cast metrics and creates a simple, one row per app/snapshot view with most of the 
+base metrics ( not sizing). This view exists for the clients who have not implemented sizing. 
+1. _DataPond_complete_ – combines all of the data into a flat table for reporting. Includes sizing (AEP) and the various metrics. 
    One new subcomponent ( besides the defect density) is a flag for current snapshot so you can easily select ONLY the most recent scans. 
-1. Metrics_master – Select only the violations within the CISQ rule set by joining to this table. 
+1. _Metrics_master_ – Select only the violations within the CISQ rule set by joining to this table. 
 
 
 **For Highlight:**
-1. Highlight_cve_portfolio_trending - this view will give the trending data for added/deleted CVE at a portfolio level
-1. Highlight_risk_portfolio_trending - this view will give the trending data for added/deleted license risk at a portfolio level
-1. Highlight_cve_monthly_trending - this view will give the trending data for added/deleted CVE at a monthly level
-1. Highlight_risk_monthly_trending - this view will give the trending data for added/deleted CVE at a monthly level
-1. Highlight_cve_app_level_trending- this view will give the trending data for added/deleted CVE at application level
-1. Highlight_risk_app_level_trending- this view will give the trending data for added/deleted CVE at application level
+-- applicable only if there is more than 1 snapshot --
+1. _Highlight_cve_portfolio_trending_ - this view will give the trending data for added/deleted CVE at a portfolio level
+1. _Highlight_risk_portfolio_trending_ - this view will give the trending data for added/deleted license risk at a portfolio level
+1. _Highlight_cve_monthly_trending_ - this view will give the trending data for added/deleted CVE at a monthly level
+1. _Highlight_risk_monthly_trending_ - this view will give the trending data for added/deleted CVE at a monthly level
+1. _Highlight_cve_app_level_trending_- this view will give the trending data for added/deleted CVE at application level
+1. _Highlight_risk_app_level_trending_- this view will give the trending data for added/deleted CVE at application level
 
 
 
