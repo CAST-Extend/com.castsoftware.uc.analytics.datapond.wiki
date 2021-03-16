@@ -15,6 +15,15 @@ Datapond extracts 90% of customers request from CAST into Postgres. It creates 5
 | 6.1.1| Shruthi Ramesh | Minor bug fixes | 
 |6.4.0|Shruthi Ramesh| Major Highlight capabilities included, no changes in AIP setup|
 
+
+### Whats new:
+Supports full history (starting when enabled, refreshed daily) of:
+1. Open-Source Safety (CVEs, Licensing, Scoring) 
+1. Cloud Readiness (Blockers, Boosters, Roadblocks, Scoring) 
+
+In built functionality added for snapshot incrementor to enable storing history
+In built functionality added for calculating added/deleted CVEs and license risks
+
 # Compatibility
 ## CAST AIP Compatibility
 The following gives the list of CAST AIP configurations where the Extension has been implemented: 
@@ -105,21 +114,31 @@ Once complete, the main tables will be loaded.
 1. Highlight_domains- holds list of all domains
 1. Highlight_application - holds list of all applicatins
 1. Highlight_domain2app - holds mapping of domains and its respective applications
-1. Highlight_comp_hist - holds history of all components 
-1. Highlight_comp_license_hist - holds license history of all components 
-1. Highlight_comp_CVE_hist - holds CVE history of all components 
+1. Highlight_comp_hist - Component history table to track components used in the application in snapshots 
+1. Highlight_comp_license_hist - The license history for each of the components in the component history table 
+1. Highlight_comp_CVE_hist - The CVE history for each of the components in the component history table
 1. Highlight_application_scores_hist - holds history of application scores
+1. highlight_CVE_counts_hist - The CVE history of added/removed counts
+1. highlight_lic_risk_count_hist - - The License history of added/removed counts
 1. highlight_comp_timeline - holds component info along with CVE of last 6 months
 
-There are also a set of views that make rapid reporting easier.. 
+**_There are also a set of views that make rapid reporting easier:_**
 
-1.	DataPond_basedata_flat – This view pulls all of the cast metrics and creates a simple, one row per app/snapshot view with most of the base metrics ( not sizing). This view exists for the clients who have not implemented sizing. 
-2.	DataPond_complete – combines all of the data into a flat table for reporting. Includes sizing (AEP) and the various metrics. 
-a.	One new subcomponent ( besides the defect density) is a flag for current snapshot so you can easily select ONLY the most recent scans. 
-3.	Metrics_master – Select only the violations within the CISQ rule set by joining to this table. 
+**For AIP:**
+1. DataPond_basedata_flat – This view pulls all of the cast metrics and creates a simple, one row per app/snapshot view with most of the 
+1. base metrics ( not sizing). This view exists for the clients who have not implemented sizing. 
+1. DataPond_complete – combines all of the data into a flat table for reporting. Includes sizing (AEP) and the various metrics. 
+   One new subcomponent ( besides the defect density) is a flag for current snapshot so you can easily select ONLY the most recent scans. 
+1. Metrics_master – Select only the violations within the CISQ rule set by joining to this table. 
 
 
-
+**For Highlight:**
+1. Highlight_cve_portfolio_trending - this view will give the trending data for added/deleted CVE at a portfolio level
+1. Highlight_risk_portfolio_trending - this view will give the trending data for added/deleted license risk at a portfolio level
+1. Highlight_cve_monthly_trending - this view will give the trending data for added/deleted CVE at a monthly level
+1. Highlight_risk_monthly_trending - this view will give the trending data for added/deleted CVE at a monthly level
+1. Highlight_cve_app_level_trending- this view will give the trending data for added/deleted CVE at application level
+1. Highlight_risk_app_level_trending- this view will give the trending data for added/deleted CVE at application level
 
 
 
