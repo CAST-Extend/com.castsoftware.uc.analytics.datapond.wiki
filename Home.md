@@ -14,6 +14,7 @@ Datapond extracts 90% of customers request from CAST into Postgres. It creates 5
 | 6.1.0| Shruthi Ramesh | Clean up of redundant views and data, Added Highlight and Appmarq reporting | 
 | 6.1.1| Shruthi Ramesh | Minor bug fixes | 
 | 6.4.0| Shruthi Ramesh | Major Highlight capabilities included, no changes in AIP setup|
+| 6.5.0| Shruthi Ramesh | Included new table to capture thirdparty library folder path location|
 
 
 ### Whats new in Highlight reporting:
@@ -135,6 +136,7 @@ Incase of HL : **3.Datapond-Highlight_SQL_Load.bat**
 1. _Highlight_CVE_counts_hist_ - The CVE history of added/removed counts
 1. _Highlight_lic_risk_count_hist_ - - The License history of added/removed counts
 1. _Highlight_comp_timeline_ - holds component info along with CVE of last 6 months
+1. _Highlight_comp_path_ - holds component path information
 
 **_There are also a set of views that make rapid reporting easier:_**
 
