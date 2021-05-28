@@ -15,6 +15,7 @@ Datapond extracts 90% of customers request from CAST into Postgres. It creates 5
 | 6.1.1| Shruthi Ramesh | Minor bug fixes | 
 | 6.4.0| Shruthi Ramesh | Major Highlight capabilities included, no changes in AIP setup|
 | 6.5.0| Shruthi Ramesh | Included new table to capture thirdparty library folder path location|
+| 6.5.1| Shruthi Ramesh | Bug fix to handle scenario where component version is not available|
 
 
 ### Whats new in Highlight reporting:
