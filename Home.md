@@ -130,7 +130,7 @@ Incase of HL : **3.Datapond-Highlight_SQL_Load.bat**
 1. _Highlight_domains_- holds list of all domains
 1. _Highlight_application_ - holds list of all applicatins
 1. _Highlight_domain2app_ - holds mapping of domains and its respective applications
-1. _Highlight_comp_hist_ - Component history table to track components used in the application in snapshots 
+1. _Highlight_comp_hist_ - Component history table to track components used in the application  
 1. _Highlight_comp_license_hist_ - The license history for each of the components in the component history table 
 1. _Highlight_comp_CVE_hist_ - The CVE history for each of the components in the component history table
 1. _Highlight_application_scores_hist_ - holds history of application scores
