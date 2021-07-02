@@ -16,7 +16,7 @@ Datapond extracts 90% of customers request from CAST into Postgres. It creates 5
 | 6.4.0| Shruthi Ramesh | Major Highlight capabilities included, no changes in AIP setup|
 | 6.5.0| Shruthi Ramesh | Included new table to capture thirdparty library folder path location|
 | 6.5.1| Shruthi Ramesh | Bug fix to handle scenario where component version is not available|
-
+| 6.5.2| Shruthi Ramesh | Included new table to capture whitelist/blacklist components if any |
 
 ### Whats new in Highlight reporting:
 1. Supports full history (starting when enabled, refreshed daily) of:
@@ -138,6 +138,7 @@ Incase of HL : **3.Datapond-Highlight_SQL_Load.bat**
 1. _Highlight_lic_risk_count_hist_ - - The License history of added/removed counts
 1. _Highlight_comp_timeline_ - holds component info along with CVE of last 6 months
 1. _Highlight_comp_path_ - holds component path information
+1. _Highlight_white_black_list_ - holds components which is whitelisted or blacklisted
 
 **_There are also a set of views that make rapid reporting easier:_**
 
