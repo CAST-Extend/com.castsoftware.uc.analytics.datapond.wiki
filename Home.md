@@ -252,6 +252,23 @@ base metrics ( not sizing). This view exists for the clients who have not implem
 |cpe|Text|cpe|
 |is_new|boolean|is_new|
 
-highlight_domain2app
-domain_id|integer|Domain Id
-appid|integer|Application to Domain mapping
+### highlight_domain2app
+|COLUMN| TYPE| DESCRIPTION|
+domain_id|integer|Domain Id|
+appid|integer|Application to Domain mapping|
+
+### Highlight_comp_path
+|COLUMN| TYPE| DESCRIPTION|
+|appid|integer|Application id|
+|comp_id_num|integer|Id number of the thirdparty component|
+|comp_name|Text|Thirdparty component name|
+|version_id|Text|Component version|
+|release_date|Date|Release date of component|
+|localfilepath|Text|Local path of file where the thirdparty component was detected|
+|componentfilepath|Text|File of file where the thirdparty component was detected|
+
+### highlight_white_black_list
+|COLUMN| TYPE| DESCRIPTION|
+|id|integer|internal reference id|
+|comp_name|Text|Thirdparty component name|
+|classification|Text|Provides classification of component if it is Whitelist or blacklist|
