@@ -160,7 +160,7 @@ base metrics ( not sizing). This view exists for the clients who have not implem
 1. _Highlight_risk_app_level_trending_- this view will give the trending data for added/deleted CVE at application level
 
 
-## Data Dictionary:
+## (#Data-Dictionary):
 
 ### Highlight_Application
 
@@ -170,25 +170,25 @@ base metrics ( not sizing). This view exists for the clients who have not implem
 |Appname|Text|Application Name|
 |Snapshotlabel|Text|snapshotlabel|
 |Snapshot_date|Date|snapshot_date|
-|Softwareagility|numeric|softwareagility metric|
-|Softwareelegance|numeric|softwareelegance metric|
-|Softwareresiliency|numeric|softwareresiliency metric|
-|Open_source_safety|numeric||
-|Businessimpact|Integer||
-|Roarindex|numeric||
-|Backfiredfp|Integer|backfiredfp|
-|Technicaldebt|numeric|technicaldebt|
-|Maintenancerecordedfte|numeric|maintenancerecordedfte|
-|Maintenancerecommendedfte|numeric|maintenancerecommendedfte|
-|Total_ftes|numeric|total_ftes|
-|Cloudready|numeric|cloudready|
-|Cloudreadyscan|numeric|cloudreadyscan|
-|Boosters|numeric|boosters|
-|Blockers|numeric|blockers|
-|Roadblocks|Integer|roadblocks|
+|Softwareagility|numeric|softwareagility Score|
+|Softwareelegance|numeric|softwareelegance Score|
+|Softwareresiliency|numeric|softwareresiliency Score|
+|Open_source_safety|numeric|Open_source_safety Score|
+|Businessimpact|Integer|Businessimpact Score|
+|Roarindex|numeric|Roarindex Score|
+|Backfiredfp|Integer|backfiredfp Score|
+|Technicaldebt|numeric|technicaldebt Score|
+|Maintenancerecordedfte|numeric|maintenancerecordedfte Score|
+|Maintenancerecommendedfte|numeric|maintenancerecommendedfte Score|
+|Total_ftes|numeric|total_ftes per application|
+|Cloudready|numeric|cloudready Score|
+|Cloudreadyscan|numeric|cloudreadyscan Score|
+|Boosters|numeric|number of boosters per application|
+|Blockers|numeric|number of blockers per application|
+|Roadblocks|Integer|number of roadblocks per application|
 |Totallinesofcode|Integer|Lines of code of application|
 |Totalfiles|Integer|totalfiles|
-|Totalthirdparty|Integer|totalthirdparty|
+|Totalthirdparty|Integer|Count of totalthirdparty|
 |Extractthirdparty|Integer|extractthirdparty|
 
 ### Highlight_Domain
