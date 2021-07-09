@@ -291,6 +291,7 @@ low_cves|integer|Total Number of Low CVEs per domain|
 
 ### Highlight_comp_path
 |COLUMN| TYPE| DESCRIPTION|
+|------|-----|------------|
 |appid|integer|Application id|
 |comp_id_num|integer|Id number of the thirdparty component|
 |comp_name|Text|Thirdparty component name|
@@ -301,6 +302,7 @@ low_cves|integer|Total Number of Low CVEs per domain|
 
 ### highlight_white_black_list
 |COLUMN| TYPE| DESCRIPTION|
+|------|-----|------------|
 |id|integer|internal reference id|
 |comp_name|Text|Thirdparty component name|
 |classification|Text|Provides classification of component if it is Whitelist or blacklist|
