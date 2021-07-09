@@ -160,12 +160,12 @@ base metrics ( not sizing). This view exists for the clients who have not implem
 1. _Highlight_risk_app_level_trending_- this view will give the trending data for added/deleted CVE at application level
 
 
-Data Dictionary:
+## Data Dictionary:
 
-## Highlight_Application
+### Highlight_Application
 
-COLUMN| TYPE| DESCRIPTION|
-------|-----|------------|
+|COLUMN| TYPE| DESCRIPTION|
+|------|-----|------------|
 |Appid|Integer|Application ID|
 |Appname|Text|Application Name|
 |Snapshotlabel|Text|snapshotlabel|
@@ -190,3 +190,14 @@ COLUMN| TYPE| DESCRIPTION|
 |Totalfiles|Integer|totalfiles|
 |Totalthirdparty|Integer|totalthirdparty|
 |Extractthirdparty|Integer|extractthirdparty|
+
+### Highlight_Domain
+|COLUMN| TYPE| DESCRIPTION|
+|------|-----|------------|
+|domain_id|Integer|Id's of Parent/root domain and all sub-domains|
+|domain_name|Text|List of Domain names corresponding to Domain Id|
+|company_id|Integer|Parent Domain Id|
+|company_name|Text|Parent Domain Name|
+|master_id|Integer|Master Id|
+|appcount|Integer|Number of applications per domain|
+
