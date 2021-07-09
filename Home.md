@@ -252,3 +252,6 @@ base metrics ( not sizing). This view exists for the clients who have not implem
 |cpe|Text|cpe|
 |is_new|boolean|is_new|
 
+highlight_domain2app
+domain_id|integer|Domain Id
+appid|integer|Application to Domain mapping
