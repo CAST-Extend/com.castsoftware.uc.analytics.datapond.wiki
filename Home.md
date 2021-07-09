@@ -164,8 +164,8 @@ Data Dictionary:
 
 ## Highlight_Application
 
-COLUMN                               | TYPE     | DESCRIPTION
--------------------------------------+----------+------------
+COLUMN  | TYPE     | DESCRIPTION
+--------|----------|------------
 |appid|integer|Application ID
 |appname|text|Application Name
 |snapshotlabel|text|snapshotlabel
@@ -190,4 +190,3 @@ COLUMN                               | TYPE     | DESCRIPTION
 |totalfiles|integer|totalfiles
 |totalthirdparty|integer|totalthirdparty
 |extractthirdparty|integer|extractthirdparty
-
