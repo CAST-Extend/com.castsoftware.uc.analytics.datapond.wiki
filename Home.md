@@ -160,7 +160,7 @@ base metrics ( not sizing). This view exists for the clients who have not implem
 1. _Highlight_risk_app_level_trending_- this view will give the trending data for added/deleted CVE at application level
 
 
-## (#Data-Dictionary):
+## #Data-Dictionary:
 
 ### Highlight_Application
 
