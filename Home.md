@@ -230,8 +230,8 @@ base metrics ( not sizing). This view exists for the clients who have not implem
 |snapshot_date|Date|snapshot_date|
 |comp_id_num|integer|Id number of the thirdparty component|
 |license_id|integer|Id of the License used by the component|
-|license_name|License used by the component|
-|license_risk|Risk of the license categorized as "high","medium","low","undefined"|
+|license_name|Text|License used by the component|
+|license_risk|Text|Risk of the license categorized as "high","medium","low","undefined"|
 
 
 ### highlight_cve
