@@ -205,6 +205,7 @@ note: highlight_application_scores_hist also has same definition with an additio
 
 ### highlight_domain2app
 |COLUMN| TYPE| DESCRIPTION|
+|------|-----|------------|
 domain_id|integer|Domain Id|
 appid|integer|Application to Domain mapping|
 
