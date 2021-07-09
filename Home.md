@@ -160,4 +160,34 @@ base metrics ( not sizing). This view exists for the clients who have not implem
 1. _Highlight_risk_app_level_trending_- this view will give the trending data for added/deleted CVE at application level
 
 
+Data Dictionary:
+
+## Highlight_Application
+
+COLUMN                               | TYPE     | DESCRIPTION
+-------------------------------------+----------+------------
+|appid|integer|Application ID
+|appname|text|Application Name
+|snapshotlabel|text|snapshotlabel
+|snapshot_date|Date|snapshot_date
+|softwareagility|numeric|softwareagility metric
+|softwareelegance|numeric|softwareelegance metric
+|softwareresiliency|numeric|softwareresiliency metric
+|open_source_safety|numeric|
+|businessimpact|integer|
+|roarindex|numeric|
+|backfiredfp|integer|backfiredfp
+|technicaldebt|numeric|technicaldebt
+|maintenancerecordedfte|numeric|maintenancerecordedfte
+|maintenancerecommendedfte|numeric|maintenancerecommendedfte
+|total_ftes|numeric|total_ftes
+|cloudready|numeric|cloudready
+|cloudreadyscan|numeric|cloudreadyscan
+|boosters|numeric|boosters
+|blockers|numeric|blockers
+|roadblocks|integer|roadblocks
+|totallinesofcode|integer|Lines of code of application
+|totalfiles|integer|totalfiles
+|totalthirdparty|integer|totalthirdparty
+|extractthirdparty|integer|extractthirdparty
 
