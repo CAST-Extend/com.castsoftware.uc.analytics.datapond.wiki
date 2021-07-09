@@ -162,7 +162,18 @@ base metrics ( not sizing). This view exists for the clients who have not implem
 
 ## Data-Dictionary:
 
+### Highlight_Domain
+|COLUMN| TYPE| DESCRIPTION|
+|------|-----|------------|
+|domain_id|Integer|Id's of Parent/root domain and all sub-domains|
+|domain_name|Text|List of Domain names corresponding to Domain Id|
+|company_id|Integer|Parent Domain Id|
+|company_name|Text|Parent Domain Name|
+|master_id|Integer|Master Id|
+|appcount|Integer|Number of applications per domain|
+
 ### Highlight_Application
+note: highlight_application_scores_hist also has same definition with an additional column for snapshot incrementor
 
 |COLUMN| TYPE| DESCRIPTION|
 |------|-----|------------|
@@ -191,15 +202,11 @@ base metrics ( not sizing). This view exists for the clients who have not implem
 |Totalthirdparty|Integer|Count of totalthirdparty|
 |Extractthirdparty|Integer|extractthirdparty|
 
-### Highlight_Domain
+
+### highlight_domain2app
 |COLUMN| TYPE| DESCRIPTION|
-|------|-----|------------|
-|domain_id|Integer|Id's of Parent/root domain and all sub-domains|
-|domain_name|Text|List of Domain names corresponding to Domain Id|
-|company_id|Integer|Parent Domain Id|
-|company_name|Text|Parent Domain Name|
-|master_id|Integer|Master Id|
-|appcount|Integer|Number of applications per domain|
+domain_id|integer|Domain Id|
+appid|integer|Application to Domain mapping|
 
 ### highlight_comp_hist
 |COLUMN| TYPE| DESCRIPTION|
@@ -252,10 +259,34 @@ base metrics ( not sizing). This view exists for the clients who have not implem
 |cpe|Text|cpe|
 |is_new|boolean|is_new|
 
-### highlight_domain2app
+### highlight_cve_counts_hist
+
 |COLUMN| TYPE| DESCRIPTION|
-domain_id|integer|Domain Id|
-appid|integer|Application to Domain mapping|
+|------|-----|------------|
+|appid|integer|Application Id|
+|snapshot_id|Integer|snapshot_id|
+|snapshot_date|Date|snapshot_date|
+|comp_id_num|integer|Id number of the thirdparty component|
+|vendor|Text|CVE vendor|
+|product|Text|CVE product|
+|version_id|Text|Component version id|
+|added_crit_cve_count|Integer|Number of critical CVE added|
+|added_high_cve_count|Integer|Number of high CVE added|
+|added_med_cve_count|Integer|Number of medium CVE added|
+|added_low_cve_count|Integer|Number of low CVE added|
+|removed_crit_cve_count|Integer|Number of critical CVE removed|
+|removed_high_cve_count|Integer|Number of high CVE removed|
+|removed_med_cve_count|Integer|Number of medium CVE removed|
+|removed_low_cve_count|Integer|Number of low CVE removed|
+
+### highlight_cve_counts
+|COLUMN| TYPE| DESCRIPTION|
+|------|-----|------------|
+domain_id|integer|Domain id
+critical_cves|integer|Total Number of critical CVEs per domain|
+high_cves|integer|Total Number of High CVEs per domain|
+medium_cves|integer|Total Number of Medium CVEs per domain|
+low_cves|integer|Total Number of Low CVEs per domain|
 
 ### Highlight_comp_path
 |COLUMN| TYPE| DESCRIPTION|
