@@ -164,29 +164,29 @@ Data Dictionary:
 
 ## Highlight_Application
 
-COLUMN  | TYPE     | DESCRIPTION
---------|----------|------------
-|appid|integer|Application ID
-|appname|text|Application Name
-|snapshotlabel|text|snapshotlabel
-|snapshot_date|Date|snapshot_date
-|softwareagility|numeric|softwareagility metric
-|softwareelegance|numeric|softwareelegance metric
-|softwareresiliency|numeric|softwareresiliency metric
-|open_source_safety|numeric|
-|businessimpact|integer|
-|roarindex|numeric|
-|backfiredfp|integer|backfiredfp
-|technicaldebt|numeric|technicaldebt
-|maintenancerecordedfte|numeric|maintenancerecordedfte
-|maintenancerecommendedfte|numeric|maintenancerecommendedfte
-|total_ftes|numeric|total_ftes
-|cloudready|numeric|cloudready
-|cloudreadyscan|numeric|cloudreadyscan
-|boosters|numeric|boosters
-|blockers|numeric|blockers
-|roadblocks|integer|roadblocks
-|totallinesofcode|integer|Lines of code of application
-|totalfiles|integer|totalfiles
-|totalthirdparty|integer|totalthirdparty
-|extractthirdparty|integer|extractthirdparty
+COLUMN| TYPE| DESCRIPTION|
+------|-----|------------|
+|Appid|Integer|Application ID|
+|Appname|Text|Application Name|
+|Snapshotlabel|Text|snapshotlabel|
+|Snapshot_date|Date|snapshot_date|
+|Softwareagility|numeric|softwareagility metric|
+|Softwareelegance|numeric|softwareelegance metric|
+|Softwareresiliency|numeric|softwareresiliency metric|
+|Open_source_safety|numeric||
+|Businessimpact|Integer||
+|Roarindex|numeric||
+|Backfiredfp|Integer|backfiredfp|
+|Technicaldebt|numeric|technicaldebt|
+|Maintenancerecordedfte|numeric|maintenancerecordedfte|
+|Maintenancerecommendedfte|numeric|maintenancerecommendedfte|
+|Total_ftes|numeric|total_ftes|
+|Cloudready|numeric|cloudready|
+|Cloudreadyscan|numeric|cloudreadyscan|
+|Boosters|numeric|boosters|
+|Blockers|numeric|blockers|
+|Roadblocks|Integer|roadblocks|
+|Totallinesofcode|Integer|Lines of code of application|
+|Totalfiles|Integer|totalfiles|
+|Totalthirdparty|Integer|totalthirdparty|
+|Extractthirdparty|Integer|extractthirdparty|
