@@ -201,3 +201,54 @@ base metrics ( not sizing). This view exists for the clients who have not implem
 |master_id|Integer|Master Id|
 |appcount|Integer|Number of applications per domain|
 
+### highlight_comp_hist
+|COLUMN| TYPE| DESCRIPTION|
+|------|-----|------------|
+|appid|Integer|Application Id|
+|snapshot_id|Integer|Snapshot Id|
+|snapshot_label|Text|snapshot_label|
+|snapshot_date|Date|snapshot_date|
+|comp_id_num|Integer|Id number of the thirdparty component|
+|comp_id|Text|Id Name of the thirdparty component|
+|comp_name|Text|Component Name|
+|version_id|Text|Component Version used in the application|
+|release_date|Date|Release date of the component version used in the application|
+|last_version_id|Text|Last available version of component |
+|last_release_date|Date|Release Date of Last available version of component |
+|languages|Text|Technology of the component|
+|origin|Text|Origin of component if it was detected as part of scan or dependency|
+|num_versions_last_12_mos|Integer|Number of versions released in last 12 months|
+|num_loc|Integer|num_loc|
+|num_files|Integer|num_files|
+
+
+### highlight_comp_license_hist
+|COLUMN| TYPE| DESCRIPTION|
+|------|-----|------------|
+|appid|integer|Application ID|
+|snapshot_id|smallint|snapshot_id|
+|snapshot_date|Date|snapshot_date|
+|comp_id_num|integer|Id number of the thirdparty component|
+|license_id|integer|Id of the License used by the component|
+|license_name|License used by the component|
+|license_risk|Risk of the license categorized as "high","medium","low","undefined"|
+
+
+### highlight_cve
+|COLUMN| TYPE| DESCRIPTION|
+|------|-----|------------|
+|appid|Integer|Application ID|
+|lib_name|Text|Component Name|
+|component|Text|Component Name|
+|cve_vendor|Text|cve_vendor|
+|cve_product|Text|cve_product|
+|cve_version|Text|cve_version|
+|cve_name|Text|cve_name|
+|cve_link|Text|cve_link|
+|description|Text|description|
+|cweid|Text|cweid|
+|cwelabel|Text|cwelabel|
+|criticality|Text|criticality|
+|cpe|Text|cpe|
+|is_new|boolean|is_new|
+
