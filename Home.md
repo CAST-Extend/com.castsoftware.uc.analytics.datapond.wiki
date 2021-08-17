@@ -17,7 +17,7 @@ Datapond extracts 90% of customers request from CAST into Postgres. It creates 5
 | 6.5.0| Shruthi Ramesh | Included new table to capture thirdparty library folder path location|
 | 6.5.1| Shruthi Ramesh | Bug fix to handle scenario where component version is not available|
 | 6.5.2| Shruthi Ramesh | Included new table to capture whitelist/blacklist components if any |
-
+| 6.5.3| Shruthi Ramesh | Included 2 new columns in highlight_application table to capture cloud containerization blockers and roadblocks score |
 ### Whats new in Highlight reporting:
 1. Supports full history (starting when enabled, refreshed daily) of:
    * Open-Source Safety (CVEs, Licensing, Scoring) 
