@@ -201,6 +201,8 @@ note: highlight_application_scores_hist also has same definition with an additio
 |Totalfiles|Integer|totalfiles|
 |Totalthirdparty|Integer|Count of totalthirdparty|
 |Extractthirdparty|Integer|extractthirdparty|
+|total_container_blockers|Integer|total_container_blockers|
+|total_container_roadblocks|Integer|total_container_roadblocks|
 
 
 ### highlight_domain2app
