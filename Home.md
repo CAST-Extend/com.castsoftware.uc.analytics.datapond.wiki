@@ -21,9 +21,10 @@ Datapond extracts 90% of customers request from CAST into Postgres. It creates 5
 | 6.5.4| Shruthi Ramesh | Minor bug fixes | 
 | 6.5.4| Shruthi Ramesh | Minor bug fixes | 
 | 7.0.0| Shruthi Ramesh | Removed datapond for AIP , datapond will not exist only for Highlight reporting| 
+| 7.0.1| Shruthi Ramesh | Included datapond(for AIP) to datamart transition document| 
 
 ### Datapond for AIP deprecated as of version 7.0.0
-Users can transition to Datamart by following steps in document
+Users can transition to Datamart by following steps in document 'Datapond(AIP) to Datamart.docx' available in datapond folder
 
 ### Whats new in Highlight reporting:
 1. Supports full history (starting when enabled, refreshed daily) of:
